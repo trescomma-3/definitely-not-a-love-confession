@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💌</title>
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#1f2937,#020617);
+  font-family:Georgia, serif;
+  overflow:hidden;
+}
+
+/* Envelope */
+
+.envelope{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:230px;
+  height:160px;
+  background:#e5e7eb;
+  border-radius:6px;
+  cursor:pointer;
+  transition:0.8s ease;
+  box-shadow:0 12px 35px rgba(0,0,0,0.6);
+  z-index:2;
+}
+
+.flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#d1d5db;
+  clip-path:polygon(0 0,100% 0,50% 55%);
+  transform-origin:top;
+  transition:0.7s;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+/* Envelope flies away */
+
+.envelope.open{
+  transform:translate(-50%,-150%);
+  opacity:0;
+  pointer-events:none;
+}
+
+/* Letter */
+
+.letter{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,40%);
+  width:360px;
+
+  background:linear-gradient(#fde2e2,#fbcfe8);
+  border-radius:12px;
+  padding:34px 30px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.7);
+
+  opacity:0;
+  transition:0.7s;
+
+  max-height:80vh;
+  overflow-y:auto;
+
+  z-index:1;
+}
+
+/* Show letter when envelope opens */
+
+.envelope.open + .letter{
+  opacity:1;
+  transform:translate(-50%,-50%);
+}
+
+/* Kiss marks */
+
+.kiss{
+  position:absolute;
+  font-size:30px;
+  opacity:0.25;
+  pointer-events:none;
+}
+
+.k1{ top:18px; left:18px; transform:rotate(-18deg); }
+.k2{ bottom:24px; right:22px; transform:rotate(16deg); }
+.k3{ top:150px; right:26px; transform:rotate(-8deg); }
+
+/* Text */
+
+#text{
+  position:relative;
+  font-size:1.16em;
+  line-height:1.8;
+  color:#4a044e;
+  white-space:pre-line;
+}
+
+/* Pretty scrollbar */
+
+.letter::-webkit-scrollbar{
+  width:6px;
+}
+
+.letter::-webkit-scrollbar-thumb{
+  background:#c084fc;
+  border-radius:6px;
+}
+
+/* Continue button — ALWAYS ON TOP */
+
+button{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:14px 32px;
+  border-radius:30px;
+  border:none;
+  background:#7c3aed;
+  color:white;
+  font-size:1.05em;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transition:0.6s;
+  z-index:999;
+}
+
+button.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+button:hover{
+  background:#6d28d9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()" id="env">
+  <div class="flap"></div>
+</div>
+
+<div class="letter">
+
+  <!-- Kiss impressions -->
+  <div class="kiss k1">💋</div>
+  <div class="kiss k2">💋</div>
+  <div class="kiss k3">💋</div>
+
+  <div id="text"></div>
+
+</div>
+
+<button id="nextBtn" onclick="goNext()">Continue 🌙</button>
+
+<script>
+
+/* ===== POEM TEXT ===== */
+
+const poem = `Come to me in the silence of the night;
+Come in the speaking silence of a dream;
+Come with soft rounded cheeks and eyes as bright
+As sunlight on a stream;
+Come back in tears,
+O memory, hope, love of finished years.
+
+— Christina Rossetti ✨
+
+
+And maybe I can’t visit in dreams or memories,
+but I’m really glad I met you 🌙
+
+Somehow, out of all the random chances
+and ordinary days,
+you became someone I look forward to.
+
+You make distance feel smaller,
+time feel warmer,
+and things feel a little less lonely.
+
+I don’t know what story we’re in,
+but I’m very glad you’re in it ✨`;
+
+/* ===== STATE LOCKS ===== */
+
+let i = 0;
+let opened = false;
+let typingStarted = false;
+
+/* ===== OPEN LETTER ===== */
+
+function openLetter(){
+
+  if(opened) return; // prevents double clicks
+  opened = true;
+
+  const env = document.getElementById("env");
+  env.classList.add("open");
+
+  setTimeout(startTyping, 900);
+}
+
+/* ===== START TYPING ONCE ===== */
+
+function startTyping(){
+  if(typingStarted) return;
+  typingStarted = true;
+  typeText();
+}
+
+/* ===== TYPEWRITER EFFECT ===== */
+
+function typeText(){
+  const textDiv = document.getElementById("text");
+
+  if(i < poem.length){
+    textDiv.textContent += poem[i];
+    i++;
+    setTimeout(typeText, 65 + Math.random()*35);
+  } else {
+    showButton(); // ONLY here
+  }
+}
+
+/* ===== SHOW BUTTON ===== */
+
+function showButton(){
+  document.getElementById("nextBtn").classList.add("show");
+}
+
+/* ===== NEXT PAGE ===== */
+
+function goNext(){
+  window.location.href = "final.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For One Person Only 💌</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top,#1f2937,#020617);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+}
+
+.container {
+  max-width: 420px;
+  padding: 40px 25px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255,192,203,0.15);
+}
+
+h1 { font-size: 2.2em; margin-bottom: 15px; }
+
+p { opacity: 0.9; }
+
+input {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  width: 80%;
+  font-size: 1em;
+  text-align: center;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 22px;
+  border-radius: 25px;
+  border: none;
+  background: #f472b6;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ec4899;
+  transform: scale(1.05);
+}
+
+#error {
+  margin-top: 12px;
+  color: #fda4af;
+  font-size: 0.9em;
+  min-height: 18px;
+}
+
+.stars span {
+  position: absolute;
+  color: #fbcfe8;
+  animation: float 12s linear infinite;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>This space was made for exactly one person 💌</h1>
+
+  <p>
+    If you somehow found this…<br>
+    you might be that person.<br><br>
+    Prove it ✨
+  </p>
+
+  <input id="pw" type="password" placeholder="Enter the secret password">
+  <br>
+  <button onclick="check()">Enter</button>
+
+  <div id="error"></div>
+</div>
+
+<div class="stars" id="stars"></div>
+
+<script>
+const correct = "alooparatha";
+
+function check() {
+  const input = document.getElementById("pw").value.toLowerCase().trim();
+
+  if (input === correct) {
+    document.getElementById("error").textContent = "Access granted 💛";
+    setTimeout(() => {
+      window.location.href = "story.html";
+    }, 900);
+  } else {
+    document.getElementById("error").textContent =
+      "Hmm… that doesn’t feel right. Try again 💭";
+  }
+}
+
+// floating sparkles
+for (let i = 0; i < 30; i++) {
+  const s = document.createElement("span");
+  s.textContent = "✦";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = (8 + Math.random() * 8) + "s";
+  document.getElementById("stars").appendChild(s);
+}
+</script>
+
+</body>
+</html>

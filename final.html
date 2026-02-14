@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Question 💝</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#020617,#1f2937,#020617);
+  background-size:400% 400%;
+  animation:bgShift 14s ease infinite;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+@keyframes bgShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* container gently floats */
+
+.container{
+  max-width:600px;
+  padding:40px 20px;
+  animation:floatBox 6s ease-in-out infinite;
+}
+
+@keyframes floatBox{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* title glow + pulse */
+
+h1{
+  font-size:2.7em;
+  margin-bottom:20px;
+  animation:pulse 2.5s ease-in-out infinite;
+  text-shadow:0 0 18px rgba(236,72,153,0.6);
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+
+p{
+  opacity:0.9;
+  margin-bottom:50px;
+}
+
+.buttons{
+  position:relative;
+  height:140px;
+}
+
+button{
+  padding:16px 34px;
+  font-size:1.1em;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition:0.25s;
+  font-weight:600;
+  position:absolute;
+}
+
+/* YES button — glowing & bouncy */
+
+.yes{
+  background:#ec4899;
+  left:40%;
+  color:white;
+  box-shadow:0 0 22px #ec4899;
+  animation:yesBounce 2s ease-in-out infinite;
+}
+
+@keyframes yesBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* NO button — subtle wiggle */
+
+.no{
+  background:#6b7280;
+  left:60%;
+  color:white;
+  animation:wiggle 2.5s infinite;
+}
+
+@keyframes wiggle{
+  0%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(2deg)}
+  75%{transform:rotate(-2deg)}
+}
+
+/* floating hearts & sparkles */
+
+.heart{
+  position:absolute;
+  font-size:20px;
+  opacity:0.75;
+  animation:float 12s linear infinite;
+}
+
+@keyframes float{
+  from{ transform:translateY(110vh) rotate(0deg); }
+  to{ transform:translateY(-10vh) rotate(360deg); }
+}
+
+/* twinkling stars */
+
+.star{
+  position:absolute;
+  font-size:10px;
+  opacity:0.6;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.2; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1.3);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Will you be my Valentine? 💝</h1>
+
+  <p>No pressure… but I might owe you an aloo paratha if you say yes 😌</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yes()">YES 💖</button>
+    <button class="no" id="noBtn">no 😐</button>
+  </div>
+
+</div>
+
+<script>
+
+/* FLOATING HEARTS + SPARKLES */
+
+const icons=["💗","💖","✨","💘","🌸"];
+for(let i=0;i<50;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent=icons[Math.floor(Math.random()*icons.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(8+Math.random()*6)+"s";
+  document.body.appendChild(h);
+}
+
+/* TWINKLING STARS */
+
+for(let i=0;i<60;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.textContent="✦";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  document.body.appendChild(s);
+}
+
+/* CHAOTIC NO BUTTON */
+
+const noBtn=document.getElementById("noBtn");
+
+const texts = [
+  "no 😐",
+  "are you sure 🤨",
+  "think again",
+  "that seems incorrect",
+  "try YES",
+  "please?? 🥺",
+  "wrong answer",
+  "illegal move",
+  "okay rude",
+  "last chance"
+];
+
+noBtn.addEventListener("mouseover", () => {
+
+  const x = Math.random() * 70;
+  const y = Math.random() * 60;
+
+  noBtn.style.left = x + "%";
+  noBtn.style.top = y + "%";
+
+  noBtn.textContent = texts[Math.floor(Math.random()*texts.length)];
+});
+
+
+/* YES SCREEN WITH HEART BURST */
+
+function yes(){
+
+  // heart explosion
+  for(let i=0;i<80;i++){
+    const h=document.createElement("div");
+    h.textContent="💖";
+    h.style.position="absolute";
+    h.style.left="50%";
+    h.style.top="50%";
+    h.style.fontSize="24px";
+    h.style.pointerEvents="none";
+
+    const x=(Math.random()-0.5)*800;
+    const y=(Math.random()-0.5)*800;
+
+    h.animate([
+      {transform:"translate(-50%,-50%) scale(1)", opacity:1},
+      {transform:`translate(${x}px,${y}px) scale(0.5)`, opacity:0}
+    ],{
+      duration:1400,
+      easing:"ease-out"
+    });
+
+    document.body.appendChild(h);
+  }
+
+  setTimeout(()=>{
+
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        height:100vh;
+        text-align:center;
+        font-family:'Segoe UI',sans-serif;
+        background:linear-gradient(135deg,#020617,#1f2937);
+        color:white;
+        padding:20px;
+        animation:fadeIn 1s ease;
+      ">
+        <div>
+          <h1 style="font-size:3em;">YAY 💖</h1>
+          <p style="font-size:1.3em; opacity:0.9;">
+            Excellent decision 😌✨<br>
+            Your complimentary aloo paratha is now reserved 🫓💛
+          </p>
+        </div>
+      </div>
+    `;
+
+  },700);
+}
+</script>
+
+</body>
+</html>

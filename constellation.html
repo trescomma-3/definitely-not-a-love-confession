@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Written in the Stars ✨</title>
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#020617,#000);
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  text-align:center;
+}
+
+/* Title */
+h1{
+  margin-top:60px;
+  font-size:2.2em;
+}
+
+/* Activate button */
+#activateBtn{
+  margin-top:20px;
+  padding:12px 26px;
+  border-radius:30px;
+  border:none;
+  background:#60a5fa;
+  color:white;
+  font-size:1.1em;
+  cursor:pointer;
+}
+
+/* Background stars */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:0.6;
+}
+
+/* Constellation stars */
+.const{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 14px white;
+  opacity:0;
+  transition:0.6s;
+}
+
+/* Lines */
+.line{
+  position:absolute;
+  height:2px;
+  background:white;
+  transform-origin:left;
+  opacity:0;
+  transition:0.6s;
+}
+
+/* Message */
+#message{
+  position:absolute;
+  bottom:22%;
+  width:100%;
+  font-size:1.3em;
+  opacity:0;
+  transition:1s;
+  line-height:1.6;
+}
+
+/* Continue button */
+#nextBtn{
+  position:absolute;
+  bottom:8%;
+  left:50%;
+  transform:translateX(-50%);
+  padding:14px 30px;
+  border-radius:30px;
+  border:none;
+  background:#60a5fa;
+  color:white;
+  font-size:1.1em;
+  cursor:pointer;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>The stars had to move a little ✨</h1>
+
+<button id="activateBtn" onclick="activate()">
+Align the stars 🌙
+</button>
+
+<div id="sky"></div>
+
+<div id="message">
+  Maybe the universe rearranged itself<br>
+  just a little…<br>
+  so our paths would cross ✨
+</div>
+
+<button id="nextBtn" onclick="goNext()">Continue 💫</button>
+
+<script>
+const sky = document.getElementById("sky");
+
+// background stars
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 100 + "vh";
+  sky.appendChild(s);
+}
+
+// constellation points
+const pts = [
+  [35,50],[45,38],[55,52],[65,38],[75,50],[55,65]
+];
+
+function activate(){
+
+  document.getElementById("activateBtn").style.display = "none";
+
+  const starEls = [];
+
+  // ⭐ Fade stars in SEQUENTIALLY
+  pts.forEach((p, i) => {
+    const c = document.createElement("div");
+    c.className = "const";
+    c.style.left = p[0] + "vw";
+    c.style.top  = p[1] + "vh";
+    sky.appendChild(c);
+    starEls.push(c);
+
+    setTimeout(() => {
+      c.style.opacity = 1;
+    }, i * 220);
+  });
+
+  // 🌠 Draw lines progressively
+  setTimeout(() => {
+    for (let i = 0; i < pts.length - 1; i++) {
+
+      const l = document.createElement("div");
+      l.className = "line";
+
+      const [x1,y1] = pts[i];
+      const [x2,y2] = pts[i+1];
+
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const length = Math.sqrt(dx*dx + dy*dy);
+
+      l.style.left = x1 + "vw";
+      l.style.top  = y1 + "vh";
+      l.style.width = "0vw";
+      l.style.transform = `rotate(${Math.atan2(dy,dx)}rad)`;
+
+      sky.appendChild(l);
+
+      // animate line growth
+      setTimeout(() => {
+        l.style.opacity = 1;
+        l.style.width = length + "vw";
+      }, i * 260);
+    }
+  }, pts.length * 220 + 200);
+
+  // ✨ Glow pulse when finished
+  setTimeout(() => {
+    starEls.forEach(s => {
+      s.style.boxShadow = "0 0 28px white";
+    });
+  }, 2000);
+
+  // 💫 Reveal message
+  setTimeout(() => {
+    document.getElementById("message").style.opacity = 1;
+    document.getElementById("nextBtn").style.display = "block";
+  }, 2600);
+}
+
+function goNext(){
+  window.location.href = "letter.html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Made It 💛</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top,#111827,#020617);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 600px;
+  padding: 40px 25px;
+}
+
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.15em;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 30px;
+  padding: 14px 26px;
+  border-radius: 30px;
+  border: none;
+  background: #f472b6;
+  color: white;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ec4899;
+  transform: scale(1.05);
+}
+
+.hearts span {
+  position: absolute;
+  font-size: 20px;
+  animation: float 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Hey you 🌙</h1>
+
+  <p>
+    I was hoping it would be you.<br><br>
+
+    Out of all the people in the world…<br>
+    somehow you ended up here.<br>
+    That feels right 💛
+  </p>
+
+  <button onclick="goNext()">Continue ✨</button>
+
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+function goNext() {
+  window.location.href = "reasons.html";
+}
+
+// floating hearts
+for (let i = 0; i < 20; i++) {
+  const h = document.createElement("span");
+  h.textContent = "💛";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (6 + Math.random() * 5) + "s";
+  document.getElementById("hearts").appendChild(h);
+}
+</script>
+
+</body>
+</html>
